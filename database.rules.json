@@ -1,0 +1,158 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    
+    "users": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['displayName', 'email', 'photoUrl', 'coins', 'level', 'lastLogin']) && newData.child('email').val() == auth.token.email",
+        
+        "displayName": {
+          ".validate": "newData.isString() && newData.val().length() > 0 && newData.val().length() <= 50"
+        },
+        
+        "email": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/) && newData.val().length() <= 254"
+        },
+        
+        "photoUrl": {
+          ".validate": "newData.isString() && (newData.val().matches(/^https?:\\/\\/.*\\.(jpg|jpeg|png|gif|webp)(\\?.*)?$/i) || newData.val() == '')"
+        },
+        
+        "coins": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999999 && newData.val().mod(1) == 0"
+        },
+        
+        "level": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100 && newData.val().mod(1) == 0"
+        },
+        
+        "lastLogin": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/)"
+        },
+        
+        "createdAt": {
+          ".validate": "!data.exists() && newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/)"
+        },
+        
+        "updatedAt": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/) && newData.val() >= data.val()"
+        },
+        
+        // Prevent additional unvalidated fields
+        "$other": {
+          ".validate": "$other == 'createdAt' || $other == 'updatedAt'"
+        }
+      }
+    },
+    
+    "games": {
+      "$gameId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('games/' + $gameId + '/createdBy').val() == auth.uid || root.child('games/' + $gameId + '/player2').val() == auth.uid)",
+        ".validate": "newData.hasChildren(['gameId', 'createdBy', 'player2', 'status', 'createdAt']) && newData.child('createdBy').val() != newData.child('player2').val()",
+        
+        "gameId": {
+          ".validate": "newData.val() == $gameId"
+        },
+        
+        "createdBy": {
+          ".validate": "newData.isString() && newData.val().length() > 0"
+        },
+        
+        "player2": {
+          ".validate": "newData.isString() && newData.val().length() > 0"
+        },
+        
+        "status": {
+          ".validate": "newData.isString() && ['waiting', 'active', 'completed', 'cancelled'].indexOf(newData.val()) >= 0"
+        },
+        
+        "score": {
+          ".validate": "newData.hasChildren(['player1', 'player2'])",
+          
+          "player1": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val().mod(1) == 0"
+          },
+          
+          "player2": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val().mod(1) == 0"
+          }
+        },
+        
+        "moves": {
+          ".validate": "newData.isObject()",
+          "$moveIndex": {
+            ".validate": "newData.hasChildren(['player', 'position', 'timestamp']) && newData.child('player').val().matches(/^[a-zA-Z0-9]{1,32}$/) && newData.child('position').isNumber() && newData.child('timestamp').isNumber()"
+          }
+        },
+        
+        "createdAt": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/)"
+        },
+        
+        "updatedAt": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/) && newData.val() >= data.val()"
+        },
+        
+        "$other": {
+          ".validate": "$other in ['score', 'moves', 'updatedAt']"
+        }
+      }
+    },
+    
+    "leaderboards": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.admin == true", // Only admin can write to leaderboards
+      
+      "global": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.token.admin == true",
+          ".validate": "newData.hasChildren(['displayName', 'totalCoins', 'level', 'lastUpdated'])",
+          
+          "displayName": {
+            ".validate": "root.child('users/' + $uid + '/displayName').val() == newData.val()"
+          },
+          
+          "totalCoins": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val().mod(1) == 0"
+          },
+          
+          "level": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100 && newData.val().mod(1) == 0"
+          },
+          
+          "lastUpdated": {
+            ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/)"
+          }
+        }
+      }
+    },
+    
+    "achievements": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        
+        "$achievementId": {
+          ".validate": "newData.hasChildren(['name', 'unlocked', 'dateUnlocked'])",
+          
+          "name": {
+            ".validate": "newData.isString() && newData.val().length() > 0 && newData.val().length() <= 100"
+          },
+          
+          "unlocked": {
+            ".validate": "newData.isBoolean()"
+          },
+          
+          "dateUnlocked": {
+            ".validate": "(newData.val() == '' && !newData.parent().child('unlocked').val()) || (newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/))"
+          }
+        }
+      }
+    }
+  }
+}

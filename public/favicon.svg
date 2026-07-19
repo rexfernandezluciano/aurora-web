@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F1A"/>
+      <stop offset="100%" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="aurora1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="50%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#7E57C2"/>
+    </linearGradient>
+    <linearGradient id="aurora2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#81C784"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+
+  <!-- Stars -->
+  <circle cx="10" cy="10" r="1" fill="#ffffff" opacity="0.7"/>
+  <circle cx="52" cy="14" r="1.2" fill="#ffffff" opacity="0.6"/>
+  <circle cx="45" cy="8" r="0.8" fill="#ffffff" opacity="0.5"/>
+  <circle cx="14" cy="46" r="1" fill="#ffffff" opacity="0.5"/>
+
+  <!-- Aurora bands -->
+  <path d="M4 40 C 16 22, 26 46, 38 26 C 46 12, 54 24, 60 16"
+        stroke="url(#aurora1)" stroke-width="4" fill="none"
+        stroke-linecap="round" opacity="0.9"/>
+  <path d="M2 48 C 14 32, 28 52, 40 34 C 48 22, 56 32, 62 26"
+        stroke="url(#aurora2)" stroke-width="3" fill="none"
+        stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Mountain silhouette / rush peak -->
+  <path d="M0 58 L18 34 L28 46 L38 28 L50 46 L64 58 Z" fill="#0B0F1A" stroke="#1C1C22" stroke-width="0.5"/>
+
+  <!-- Speed / rush chevron -->
+  <path d="M24 52 L32 44 L40 52" stroke="#81C784" stroke-width="3" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

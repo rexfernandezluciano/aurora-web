@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aurorarush",
+      "sha256_cert_fingerprints": [
+        "DC:14:FC:F8:1C:90:6B:20:C5:FA:5F:AD:05:C8:13:BA:68:D3:F7:69:82:92:63:2A:7D:B6:6B:5B:31:61:F9:2A",
+        "CC:F6:85:27:41:32:ED:81:DD:00:DE:52:1B:CC:08:27:F8:3C:9D:7F:3D:78:0E:FA:95:C3:BC:33:47:DC:6C:A8"
+      ]
+    }
+  }
+]
